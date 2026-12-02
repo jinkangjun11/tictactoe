@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="친구와 바로 즐기는 심플한 틱택토 게임">
+  <title>틱택토 — 한 판 할까요?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="틱택토 홈"><span class="brand-mark">T<span>.</span></span><span>PLAYGROUND</span></a>
+      <span class="top-note"><span class="live-dot"></span> TWO PLAYER · LOCAL</span>
+    </header>
+
+    <section class="game-layout" aria-labelledby="game-title">
+      <div class="intro">
+        <p class="eyebrow"><span>01</span> THE CLASSIC, REIMAGINED</p>
+        <h1 id="game-title">한 판<br>할까요<span class="accent">?</span></h1>
+        <p class="subtitle">번갈아 두고, 세 칸을 먼저 이어보세요.<br>가장 단순한 승부가 시작됩니다.</p>
+        <div class="scoreboard" aria-label="현재 점수">
+          <div class="player-card is-active" id="player-x">
+            <div class="player-symbol symbol-x">×</div>
+            <div class="player-info"><span class="player-name">PLAYER X</span><span class="player-caption">첫 번째 플레이어</span></div>
+            <strong class="score" id="score-x" aria-label="X 점수">0</strong>
+          </div>
+          <div class="player-card" id="player-o">
+            <div class="player-symbol symbol-o">○</div>
+            <div class="player-info"><span class="player-name">PLAYER O</span><span class="player-caption">두 번째 플레이어</span></div>
+            <strong class="score" id="score-o" aria-label="O 점수">0</strong>
+          </div>
+        </div>
+        <button class="text-button" id="reset-scores" type="button"><span aria-hidden="true">↺</span> 점수 초기화</button>
+      </div>
+
+      <div class="play-area">
+        <div class="game-topline"><span class="round-label">ROUND <b>01</b></span><span class="rules-label"><span>3</span> IN A ROW WINS</span></div>
+        <div class="board" role="group" aria-label="틱택토 게임판">
+          <button class="cell" data-cell type="button" aria-label="칸 1, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 2, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 3, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 4, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 5, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 6, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 7, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 8, 비어 있음"></button>
+          <button class="cell" data-cell type="button" aria-label="칸 9, 비어 있음"></button>
+        </div>
+        <div class="game-footer">
+          <div class="turn-status" id="status" aria-live="polite"><span class="status-indicator"></span><span id="status-label">X 차례</span></div>
+          <button id="next-round" class="next-button" type="button" hidden>다음 라운드 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><span>GOOD GAMES, GOOD COMPANY.</span><span>TAKE YOUR TURN <span class="footer-star">✳</span></span></footer>
+  </main>
+</body>
+</html>
